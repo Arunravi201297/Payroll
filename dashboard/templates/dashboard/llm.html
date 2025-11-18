@@ -1,0 +1,22 @@
+{% extends 'dashboard/basic.html' %}
+
+{% block title %}LLM Chat{% endblock %}
+
+{% block content %}
+<h2>AI Assistant</h2>
+
+<form method="post" class="mb-3">
+    {% csrf_token %}
+    <textarea name="prompt" class="form-control mb-2" rows="4" placeholder="Ask me anything...">{{ user_input }}</textarea>
+    <button type="submit" class="btn btn-primary">Ask</button>
+</form>
+
+{% if response %}
+<div class="card mt-3">
+    <div class="card-header">Response:</div>
+    <div class="card-body">
+        <p>{{ response }}</p>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'dashboard/basic.html' %}
+
+{% block content %}
+<h2>Welcome, {{ request.user.username }}</h2>
+<p>You are viewing <strong>{{ company.name }}</strong>'s dashboard.</p>
+
+<div class="mt-4">
+    <h5>Quick Stats</h5>
+                           <li class="nav-item"><a class="nav-link" href="{% url 'llm_chat' %}">AI Assistant</a></li>    
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h6>Total Employees</h6>
+                <p class="display-6">{{ employees.count }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

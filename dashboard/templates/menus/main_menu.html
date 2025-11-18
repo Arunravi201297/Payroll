@@ -1,0 +1,48 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block content %}
+<div class="form-container">
+    <h2>➕ Create New Menu Item</h2>
+    
+    <form method="post" action="{% url 'create_menu_item' %}">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label for="menu_name" class="form-label">Menu Name (e.g., Reports)</label>
+            <input type="text" class="form-control" id="menu_name" name="menu_name" placeholder="Enter link text" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="url" class="form-label">URL or Path (e.g., /reports/ or reports/)</label>
+            <input type="text" class="form-control" id="url" name="url" placeholder="Enter the destination URL" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="icon_class" class="form-label">Icon Class (Optional)</label>
+            <input type="text" class="form-control" id="icon_class" name="icon_class" placeholder="e.g., fas fa-chart-line">
+            <div class="form-text">Use Font Awesome classes (e.g., `fas fa-cogs`).</div>
+        </div>
+
+        <div class="mb-3">
+            <label for="display_order" class="form-label">Display Order</label>
+            <input type="number" class="form-control" id="display_order" name="display_order" value="10" min="1" required>
+            <div class="form-text">Lower numbers appear first in the menu.</div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Menu Item</button>
+    </form>
+</div>
+
+<style>
+    .form-container {
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 20px;
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+    }
+</style>
+{% endblock content %}
